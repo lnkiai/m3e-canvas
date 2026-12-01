@@ -25,10 +25,10 @@
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "rolldown": "1.2.19",
+    "rolldown": "1.3.4",
     "tailwindcss": "^4",
     "typescript": "^7",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "description": "Sketch Material 3 Expressive screens in the browser and turn them into vibe-coding prompts.",
   "license": "MIT",
