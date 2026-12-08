@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/lnkiai/m3e-canvas/stargazers"><picture><source media="(max-width: 767px)" srcset="https://img.shields.io/github/stars/lnkiai/m3e-canvas?style=flat-square&logo=github&logoColor=white&color=6750A4&labelColor=1D1B20" /><img alt="GitHub stars" src="https://img.shields.io/github/stars/lnkiai/m3e-canvas?style=for-the-badge&logo=github&logoColor=white&color=6750A4&labelColor=1D1B20" /></picture></a>
-  <a href="https://github.com/sponsors/lnkiai"><picture><source media="(max-width: 767px)" srcset="https://img.shields.io/github/sponsors/lnkiai?style=flat-square&logo=githubsponsors&logoColor=white&color=7D5260&labelColor=1D1B20" /><img alt="Sponsors" src="https://img.shields.io/github/sponsors/lnkiai?style=for-the-badge&logo=githubsponsors&logoColor=white&color=7D5260&labelColor=1D1B20" /></picture></a>
-  <a href="LICENSE"><picture><source media="(max-width: 767px)" srcset="https://img.shields.io/badge/license-MIT-625B71?style=flat-square&labelColor=1D1B20" /><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-625B71?style=for-the-badge&labelColor=1D1B20" /></picture></a>
+  <a href="https://github.com/lnkiai/m3e-canvas/stargazers"><picture><source media="(max-width: 767px)" srcset="https://img.shields.io/github/stars/lnkiai/m3e-canvas?style=flat-square&logo=github&logoColor=white&color=6750A4&labelColor=1D1B20" /><img alt="GitHub yıldızları" src="https://img.shields.io/github/stars/lnkiai/m3e-canvas?style=for-the-badge&logo=github&logoColor=white&color=6750A4&labelColor=1D1B20" /></picture></a>
+  <a href="https://github.com/sponsors/lnkiai"><picture><source media="(max-width: 767px)" srcset="https://img.shields.io/github/sponsors/lnkiai?style=flat-square&logo=githubsponsors&logoColor=white&color=7D5260&labelColor=1D1B20" /><img alt="Sponsorlar" src="https://img.shields.io/github/sponsors/lnkiai?style=for-the-badge&logo=githubsponsors&logoColor=white&color=7D5260&labelColor=1D1B20" /></picture></a>
+  <a href="LICENSE"><picture><source media="(max-width: 767px)" srcset="https://img.shields.io/badge/license-MIT-625B71?style=flat-square&labelColor=1D1B20" /><img alt="MIT Lisansı" src="https://img.shields.io/badge/license-MIT-625B71?style=for-the-badge&labelColor=1D1B20" /></picture></a>
   <br />
   <a href="https://m3.material.io/"><picture><source media="(max-width: 767px)" srcset="https://img.shields.io/badge/Material_3-Expressive-6750A4?style=flat-square&logo=materialdesign&logoColor=white&labelColor=1D1B20" /><img alt="Material 3 Expressive" src="https://img.shields.io/badge/Material_3-Expressive-6750A4?style=for-the-badge&logo=materialdesign&logoColor=white&labelColor=1D1B20" /></picture></a>
   <a href="https://nextjs.org/"><picture><source media="(max-width: 767px)" srcset="https://img.shields.io/badge/Next.js-16-625B71?style=flat-square&logo=nextdotjs&logoColor=white&labelColor=1D1B20" /><img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-625B71?style=for-the-badge&logo=nextdotjs&logoColor=white&labelColor=1D1B20" /></picture></a>
@@ -20,24 +20,24 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/208608"><img alt="Trendshift: #1 repository of the day" src="https://trendshift.io/api/badge/trendshift/repositories/208608/daily" width="250" height="55" /></a>
+  <a href="https://trendshift.io/repositories/208608"><img alt="Trendshift: günün birinci deposu" src="https://trendshift.io/api/badge/trendshift/repositories/208608/daily" width="250" height="55" /></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh.md">中文</a> · <a href="README.ko.md">한국어</a> · <strong>Türkçe</strong></p>
 
-<p align="center"><img src="docs/readme/demo.gif" alt="Opening a project in M3E Canvas, sketching the Pantry recipe app, tapping through its screens, copying the prompt, Claude Code building it in a terminal, and the finished app running on a phone; then an agent asked over MCP designs an app, which opens as a new project" /></p>
+<p align="center"><img src="docs/readme/demo.gif" alt="M3E Canvas'ta proje açma, Pantry tarif uygulamasını tasarlama, ekran akışını deneme, istemi kopyalama, Claude Code ile terminalde uygulamayı oluşturma ve telefonda çalıştırma; ardından MCP üzerinden bir ajanın yeni proje olarak açılan bir uygulama tasarlaması" /></p>
 
 <p align="center">Ekranları tasarlayın, akışı deneyin, istemi kopyalayın ve yapay zekâ kodlama aracınızın uygulamayı oluşturmasını sağlayın. İsterseniz MCP üzerinden ajanınızdan tasarlamasını isteyin. (<a href="docs/readme/demo.mp4">mp4</a>)</p>
 
 M3E Canvas, gerçek Material 3 Expressive bileşenleriyle uygulama ekranları tasarlamak için ücretsiz ve açık kaynaklı bir araçtır. Tamamen tarayıcınızda çalışır; hesap, sunucu veya kurulum gerekmez. Tasarımınız, Claude Code, Codex, Gemini CLI veya Cursor gibi istem kabul eden yapay zekâ kodlama araçlarının çalışan bir uygulamaya dönüştürebileceği ayrıntılı bir istem haline gelir.
 
-<p align="center"><a href="https://lnkiai.github.io/m3e-canvas/"><img src="docs/readme/ui/open-en.png" height="56" alt="Open the app" /></a></p>
+<p align="center"><a href="https://lnkiai.github.io/m3e-canvas/"><strong>Uygulamayı aç</strong></a></p>
 
 ## <img src="docs/readme/ui/icon-how.png" width="32" height="32" align="absmiddle" alt="" /> Nasıl çalışır?
 
 <picture>
   <source media="(max-width: 767px)" srcset="docs/readme/cards/how-narrow.png" />
-  <img src="docs/readme/cards/how-wide.png" alt="The three steps: building a screen from the parts panel, tapping through it in the preview, and copying the prompt" />
+  <img src="docs/readme/cards/how-wide.png" alt="Üç adım: bileşen panelinden ekran oluşturma, önizlemede akışı deneme ve istemi kopyalama" />
 </picture>
 
 1. **Tasarlayın:** Bileşenleri telefon veya masaüstü ekranlarına sürükleyin. Bileşenler birbirine ve 4dp ızgarasına hizalanır.
@@ -50,7 +50,7 @@ Bu işi ajanınıza da bırakabilirsiniz: [MCP sunucusu](packages/mcp) bağlıyk
 
 <picture>
   <source media="(max-width: 767px)" srcset="docs/readme/cards/features-narrow.png" />
-  <img src="docs/readme/cards/features-wide.png" alt="Six features: a part's own panel, linked screens, the Theme tab, the projects page, the Ask an AI dialog and the MCP guide" />
+  <img src="docs/readme/cards/features-wide.png" alt="Altı özellik: bileşen paneli, bağlantılı ekranlar, Tema sekmesi, projeler sayfası, yapay zekâ yardım penceresi ve MCP kılavuzu" />
 </picture>
 
 <img src="docs/readme/ui/feature-parts.png" width="24" height="24" align="absmiddle" alt="" /> **Gerçek M3 Expressive bileşenleri:** Düğmeler, FAB'ler, çubuklar, sekmeler, kartlar, listeler, paneller, seçiciler, karuseller, yükleme göstergeleri ve daha fazlası. Her bileşenin metin, stil, boyut ve dokunma davranışı için ayrı paneli bulunur.
@@ -108,7 +108,7 @@ Bu işi ajanınıza da bırakabilirsiniz: [MCP sunucusu](packages/mcp) bağlıyk
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run build      # static export to ./out
+npm run build      # ./out dizinine statik çıktı
 ```
 
 Uygulama statik bir Next.js çıktısıdır. Bir alt yol altında barındırmak için (örneğin GitHub Pages proje sitesi) derleme sırasında `NEXT_PUBLIC_BASE_PATH=/your-repo` değerini ayarlayın. `.github/workflows/deploy.yml` bunu yapar ve `main` dalına her push işleminde `out/` dizinini GitHub Pages'da yayımlar.
@@ -121,7 +121,7 @@ Hata bildirimleri, bileşen istekleri ve pull request'ler memnuniyetle karşıla
 
 M3E Canvas ücretsizdir, MIT lisanslıdır ve böyle kalacaktır. Size zaman kazandırıyorsa [GitHub üzerinden projeyi destekleyebilirsiniz](https://github.com/sponsors/lnkiai). Bu destek yeni bileşenler, istem geliştirme ve katkı incelemeleri için harcanan zamana yardımcı olur. Hiçbir özellik sponsorluğa bağlı değildir.
 
-<p><a href="https://github.com/sponsors/lnkiai"><img src="docs/readme/ui/sponsor-en.png" height="48" alt="Sponsor on GitHub" /></a></p>
+<p><a href="https://github.com/sponsors/lnkiai"><strong>GitHub üzerinden sponsor olun</strong></a></p>
 
 Projeyi sürdüren sponsorlara teşekkürler:
 
@@ -151,7 +151,7 @@ Kod, fikir ve incelemelerle katkıda bulunan herkese teşekkürler:
 
 İş birliği veya basın gibi issue kapsamına girmeyen konular için iletişime geçin:
 
-<p><a href="mailto:info@lnkiai.com"><img src="docs/readme/ui/contact-mail.png" height="48" alt="info@lnkiai.com" /></a><a href="https://x.com/lnkiai"><img src="docs/readme/ui/contact-x.png" height="48" alt="@lnkiai on X" /></a></p>
+<p><a href="mailto:info@lnkiai.com"><img src="docs/readme/ui/contact-mail.png" height="48" alt="info@lnkiai.com" /></a><a href="https://x.com/lnkiai"><img src="docs/readme/ui/contact-x.png" height="48" alt="X'te @lnkiai" /></a></p>
 
 ## <img src="docs/readme/ui/icon-license.png" width="32" height="32" align="absmiddle" alt="" /> Lisans
 
