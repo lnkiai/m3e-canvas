@@ -88,19 +88,21 @@ Or let your agent do it: with the [MCP server](packages/mcp) connected, ask for 
 
 ## <img src="docs/readme/ui/icon-keyboard.png" width="32" height="32" align="absmiddle" alt="" /> Keyboard
 
+On macOS, you can use `⌘ Command` in place of `Ctrl` in the shortcuts below, including wheel zoom and dragging without snapping.
+
 | Key | Action |
 | --- | --- |
 | `V` / `H` | Select / hand tool (hold `Space` to pan) |
 | Wheel, `Ctrl` + wheel | Pan, zoom |
 | `+` `-` `0` | Zoom in, zoom out, fit |
-| `Ctrl+Z` / `Ctrl+Shift+Z` | Undo / redo |
+| `Ctrl+Z` / `Ctrl+Shift+Z`, `Ctrl+Y` | Undo / redo |
 | `Ctrl+C` / `Ctrl+V` | Copy / paste parts, also across screens |
 | `Ctrl+D` | Duplicate |
 | `Ctrl+G` / `Ctrl+Shift+G` | Group / ungroup |
 | `Shift` + click | Add to the selection |
 | Arrows (`Shift` = 8dp) | Nudge |
 | `Ctrl` + drag | Move without snapping (no guides, no 4dp grid) |
-| `Delete` | Delete part or screen |
+| `Delete` or `Backspace` | Delete part or screen |
 | `P` | Preview |
 
 ## <img src="docs/readme/ui/icon-run.png" width="32" height="32" align="absmiddle" alt="" /> Run it locally

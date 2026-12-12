@@ -88,19 +88,21 @@ M3E Canvas 是一个免费、开源的应用界面草图工具，用的是真正
 
 ## <img src="docs/readme/ui/icon-keyboard.png" width="32" height="32" align="absmiddle" alt="" /> 键盘
 
+在 macOS 上，以下快捷键中的 `Ctrl` 可换成 `⌘ Command`，包括滚轮缩放和不吸附的拖动。
+
 | 按键 | 操作 |
 | --- | --- |
 | `V` / `H` | 选择 / 抓手工具（按住 `Space` 平移） |
 | 滚轮、`Ctrl` + 滚轮 | 平移、缩放 |
 | `+` `-` `0` | 放大、缩小、适应窗口 |
-| `Ctrl+Z` / `Ctrl+Shift+Z` | 撤销 / 重做 |
+| `Ctrl+Z` / `Ctrl+Shift+Z`, `Ctrl+Y` | 撤销 / 重做 |
 | `Ctrl+C` / `Ctrl+V` | 复制 / 粘贴组件，也可跨屏幕 |
 | `Ctrl+D` | 复制一份 |
 | `Ctrl+G` / `Ctrl+Shift+G` | 编组 / 取消编组 |
 | `Shift` + 点击 | 加入选择 |
 | 方向键（`Shift` = 8dp） | 微移 |
 | `Ctrl` + 拖动 | 不吸附地移动（无辅助线、无 4dp 网格） |
-| `Delete` | 删除组件或屏幕 |
+| `Delete` 或 `Backspace` | 删除组件或屏幕 |
 | `P` | 预览 |
 
 ## <img src="docs/readme/ui/icon-run.png" width="32" height="32" align="absmiddle" alt="" /> 本地运行
