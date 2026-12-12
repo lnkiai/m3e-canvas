@@ -88,19 +88,21 @@ M3E Canvas は、本物の Material 3 Expressive の部品でアプリの画面�
 
 ## <img src="docs/readme/ui/icon-keyboard.png" width="32" height="32" align="absmiddle" alt="" /> キーボード
 
+macOS では、以下のショートカットの `Ctrl` を `⌘ Command` に置き換えられます。ホイールでのズームや、スナップなしのドラッグでも使えます。
+
 | キー | 操作 |
 | --- | --- |
 | `V` / `H` | 選択 / ハンドツール（`Space` 長押しでパン） |
 | ホイール、`Ctrl` + ホイール | パン、ズーム |
 | `+` `-` `0` | 拡大、縮小、全体表示 |
-| `Ctrl+Z` / `Ctrl+Shift+Z` | 元に戻す / やり直す |
+| `Ctrl+Z` / `Ctrl+Shift+Z`, `Ctrl+Y` | 元に戻す / やり直す |
 | `Ctrl+C` / `Ctrl+V` | 部品のコピー / 貼り付け（画面をまたいでも可） |
 | `Ctrl+D` | 複製 |
 | `Ctrl+G` / `Ctrl+Shift+G` | グループ化 / 解除 |
 | `Shift` + クリック | 選択に追加 |
 | 矢印キー（`Shift` で 8dp） | 少しずつ移動 |
 | `Ctrl` + ドラッグ | スナップせずに移動（補助線と 4dp グリッドなし） |
-| `Delete` | 部品や画面を削除 |
+| `Delete` または `Backspace` | 部品や画面を削除 |
 | `P` | プレビュー |
 
 ## <img src="docs/readme/ui/icon-run.png" width="32" height="32" align="absmiddle" alt="" /> 手元で動かす

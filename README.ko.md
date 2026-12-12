@@ -88,19 +88,21 @@ M3E Canvas는 진짜 Material 3 Expressive 부품으로 앱 화면을 그리는 
 
 ## <img src="docs/readme/ui/icon-keyboard.png" width="32" height="32" align="absmiddle" alt="" /> 키보드
 
+macOS에서는 아래 단축키의 `Ctrl` 대신 `⌘ Command`를 사용할 수 있습니다. 휠 확대/축소와 스냅 없이 드래그할 때도 마찬가지입니다.
+
 | 키 | 동작 |
 | --- | --- |
 | `V` / `H` | 선택 / 손 도구 (`Space`를 누르고 있으면 이동) |
 | 휠, `Ctrl` + 휠 | 이동, 확대/축소 |
 | `+` `-` `0` | 확대, 축소, 전체 맞춤 |
-| `Ctrl+Z` / `Ctrl+Shift+Z` | 실행 취소 / 다시 실행 |
+| `Ctrl+Z` / `Ctrl+Shift+Z`, `Ctrl+Y` | 실행 취소 / 다시 실행 |
 | `Ctrl+C` / `Ctrl+V` | 부품 복사 / 붙여넣기 (화면 간에도 가능) |
 | `Ctrl+D` | 복제 |
 | `Ctrl+G` / `Ctrl+Shift+G` | 그룹 / 그룹 해제 |
 | `Shift` + 클릭 | 선택에 추가 |
 | 화살표 (`Shift` = 8dp) | 조금씩 이동 |
 | `Ctrl` + 드래그 | 스냅 없이 이동 (안내선과 4dp 그리드 없음) |
-| `Delete` | 부품 또는 화면 삭제 |
+| `Delete` 또는 `Backspace` | 부품 또는 화면 삭제 |
 | `P` | 미리보기 |
 
 ## <img src="docs/readme/ui/icon-run.png" width="32" height="32" align="absmiddle" alt="" /> 직접 실행하기
