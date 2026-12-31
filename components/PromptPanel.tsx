@@ -118,6 +118,7 @@ function CopyButton({ copied, onClick, p }: { copied: boolean; onClick: () => vo
       title={t("copyPrompt", lang)}
       style={{
         width: COPY_W,
+        minWidth: 0,
         height: 44,
         borderRadius: 22,
         border: "none",
@@ -131,7 +132,7 @@ function CopyButton({ copied, onClick, p }: { copied: boolean; onClick: () => vo
         display: "grid",
         placeItems: "center",
         padding: 0,
-        flex: "0 0 auto",
+        flex: "0 1 auto",
         whiteSpace: "nowrap",
       }}
     >
@@ -466,7 +467,7 @@ export function PromptPanel({
           readOnly
           corner={
             <div style={{ display: "flex", width: "100%", justifyContent: "flex-end" }}>
-              <div className="m3-run" style={{ display: "flex", gap: 3, flexWrap: "wrap", justifyContent: "flex-end" }}>
+              <div className="m3-run" style={{ display: "flex", gap: 3, minWidth: 0 }}>
                 <CopyButton copied={copied} onClick={copy} p={p} />
                 <IconBtn icon="open_in_full" p={p} size={44} on onClick={open} title={t("fullscreen", lang)} />
               </div>

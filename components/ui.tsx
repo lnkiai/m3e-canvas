@@ -67,7 +67,7 @@ export function PanelShell({
       <div style={{ padding: "12px 12px 0", flex: "0 0 auto" }}>{head}</div>
       <div style={{ position: "relative", flex: 1, minHeight: 0 }}>
         <div
-          className="no-scrollbar"
+          className="no-scrollbar stable-gutter"
           inert={locked || undefined}
           /* under a row of tabs the content starts below them; with none, it starts under the fade's thick part */
           style={{ padding: `${tabs ? PANEL_TABS_H + PANEL_TABS_GAP : PANEL_FADE_H / 2}px 6px 20px 12px`, overflowY: "auto", height: "100%" }}
@@ -1408,6 +1408,14 @@ export function Toggle({
   );
 }
 
+function savedSectionOpen(id: string) {
+  try {
+    const value = localStorage.getItem(`m3e:sec:${id}`);
+    if (value !== null) return value === "1";
+  } catch {}
+  return undefined;
+}
+
 /** Collapsible section; collapsed state is remembered per key. */
 export function Section({
   id,
@@ -1431,12 +1439,11 @@ export function Section({
   /** called after the user opens or collapses the section by hand */
   onToggle?: (open: boolean) => void;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
+  // The editor is client-only. Restore before the first render to avoid an exit animation on mount.
+  const [open, setOpen] = useState(() => savedSectionOpen(id) ?? defaultOpen);
   useEffect(() => {
-    try {
-      const v = localStorage.getItem(`m3e:sec:${id}`);
-      if (v !== null) setOpen(v === "1");
-    } catch {}
+    const saved = savedSectionOpen(id);
+    if (saved !== undefined) setOpen(saved);
   }, [id]);
   const toggle = () => {
     const next = !open;
@@ -1497,7 +1504,7 @@ export function Section({
         </button>
         {right}
       </div>
-      {animateCollapse ? animatedBody : open && <div style={{ paddingTop: 10 }}>{children}</div>}
+      {animateCollapse ? <div inert={!open}>{animatedBody}</div> : open && <div style={{ paddingTop: 10 }}>{children}</div>}
     </div>
   );
 }

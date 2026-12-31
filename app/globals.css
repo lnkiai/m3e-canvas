@@ -50,8 +50,11 @@ body {
   display: none;
 }
 
-.no-scrollbar {
+.stable-gutter {
   scrollbar-gutter: stable;
+}
+
+.no-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: var(--sb, #d6cfe0) transparent;
 }

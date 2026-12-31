@@ -4224,8 +4224,7 @@ export default function Editor({
   const panning = gesture?.kind === "pan";
   const marquee = gesture?.kind === "marquee" && gesture.moved ? gesture : null;
   const gridStep = 16 * view.z;
-  const gridX = view.x % gridStep;
-  const gridY = view.y % gridStep;
+  const cameraTiming = `${SETTLE_MS}ms cubic-bezier(0.2, 0, 0, 1)`;
   const canvasBg = frame === "phone" ? p.surfaceContainerLow : "#ffffff";
 
   const panelStyle: React.CSSProperties = {
@@ -4696,7 +4695,9 @@ export default function Editor({
               backgroundColor: canvasBg,
               backgroundImage: `radial-gradient(circle, ${p.outlineVariant} 1px, transparent 1.25px)`,
               backgroundSize: `${gridStep}px ${gridStep}px`,
-              backgroundPosition: `${gridX}px ${gridY}px`,
+              // Interpolate absolute coordinates so the grid follows the entire glide.
+              backgroundPosition: `${view.x}px ${view.y}px`,
+              transition: cameraEasing ? `background-position ${cameraTiming}, background-size ${cameraTiming}` : undefined,
               cursor: panning ? "grabbing" : handMode ? "grab" : "default",
               touchAction: "none",
             }}
@@ -4708,7 +4709,7 @@ export default function Editor({
                 top: 0,
                 transform: `translate(${view.x}px, ${view.y}px) scale(${view.z})`,
                 transformOrigin: "0 0",
-                transition: cameraEasing ? `transform ${SETTLE_MS}ms cubic-bezier(0.2, 0, 0, 1)` : undefined,
+                transition: cameraEasing ? `transform ${cameraTiming}` : undefined,
                 willChange: "transform",
                 visibility: viewReady ? "visible" : "hidden",
                 fontFamily: fontFamilyOf(theme.font, lang),

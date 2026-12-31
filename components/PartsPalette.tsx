@@ -66,11 +66,11 @@ export function PartsPalette({
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100%", position: "relative" }}>
       {/* Reserve the same scrollbar gutter as the category list. */}
-      <div className="no-scrollbar" style={{ overflow: "hidden", flexShrink: 0, padding: "12px 8px 8px" }}>
+      <div className="no-scrollbar stable-gutter" style={{ overflow: "hidden", flexShrink: 0, padding: "12px 8px 8px" }}>
         <Field value={q} onChange={setQ} placeholder={t("search", lang)} p={p} icon="search" height={40} />
       </div>
 
-      <div className="no-scrollbar" style={{ flex: 1, overflowY: "auto", overflowX: "hidden", padding: "0 8px" }}>
+      <div className="no-scrollbar stable-gutter" style={{ flex: 1, overflowY: "auto", overflowX: "hidden", padding: "0 8px" }}>
         {!q && favorites.length > 0 && (
           <Section animateCollapse id="fav" icon="star" title={t("favorites", lang)} p={p}>
             <div style={grid}>{favorites.filter((k) => KIND_SPEC[k] && !PALETTE_HIDDEN.includes(k)).map(tile)}</div>
