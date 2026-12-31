@@ -625,6 +625,15 @@ export default function Editor({
   const [leftTab, setLeftTab] = useState<LeftTab>("parts");
   /** the axis of the theme its tab shows */
   const [themeTab, setThemeTab] = useState<ThemeTab>("color");
+  const titleMeasureRef = useRef<HTMLSpanElement>(null);
+  const tabTitle = t(LEFT_TABS.find((x) => x.key === leftTab)?.title ?? "parts", lang);
+  const themeAxisTitle = leftTab === "theme" ? t(THEME_TABS.find((x) => x.key === themeTab)?.title ?? "colors", lang) : "";
+  const [pillWidth, setPillWidth] = useState<number>(50);
+  useEffect(() => {
+    if (titleMeasureRef.current) {
+      setPillWidth(Math.round(titleMeasureRef.current.offsetWidth + 24));
+    }
+  }, [tabTitle, themeAxisTitle, leftOpen, isMobile]);
   /** pointer over the collapsed rail: the logo becomes the open button */
   const [railHover, setRailHover] = useState(false);
   /** the screen whose layers are listed when nothing on a screen is selected */
@@ -4214,6 +4223,8 @@ export default function Editor({
   const handMode = !isMobile && (mode === "hand" || spaceHeld);
   const panning = gesture?.kind === "pan";
   const marquee = gesture?.kind === "marquee" && gesture.moved ? gesture : null;
+  const gridStep = 16 * view.z;
+  const cameraTiming = `${SETTLE_MS}ms cubic-bezier(0.2, 0, 0, 1)`;
   const canvasBg = frame === "phone" ? p.surfaceContainerLow : "#ffffff";
 
   const panelStyle: React.CSSProperties = {
@@ -4455,18 +4466,29 @@ export default function Editor({
                 <Icon name="grid_view" size={22} />
               </button>
               {LEFT_TABS.map((tab) => (
-                <IconBtn
-                  key={tab.key}
-                  icon={tab.icon}
-                  p={p}
-                  on={leftOpen && leftTab === tab.key}
-                  onClick={() => {
-                    setLeftTab(tab.key);
-                    setLeftOpen(true);
-                  }}
-                  title={t(tab.title, lang)}
-                  size={44}
-                />
+                <div key={tab.key} style={{ position: "relative" }}>
+                  {leftOpen && leftTab === tab.key && (
+                    <motion.div
+                      layoutId="left-rail-selection"
+                      transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 38, mass: 0.72 }}
+                      style={{ position: "absolute", inset: 0, borderRadius: 22, background: p.secondaryContainer, pointerEvents: "none" }}
+                    />
+                  )}
+                  <div style={{ position: "relative", zIndex: 1 }}>
+                    <IconBtn
+                      icon={tab.icon}
+                      p={p}
+                      on={leftOpen && leftTab === tab.key}
+                      transparentOn
+                      onClick={() => {
+                        setLeftTab(tab.key);
+                        setLeftOpen(true);
+                      }}
+                      title={t(tab.title, lang)}
+                      size={44}
+                    />
+                  </div>
+                </div>
               ))}
               <div style={{ flex: 1 }} onClick={() => !leftOpen && setLeftOpen(true)} />
               <LangMenu p={p} onLang={changeLanguage} side="right" size={44} />
@@ -4483,17 +4505,80 @@ export default function Editor({
                 }}
               >
                 <span
+                  ref={titleMeasureRef}
+                  aria-hidden
                   style={{
+                    position: "fixed",
+                    left: -9999,
+                    top: -9999,
+                    visibility: "hidden",
+                    pointerEvents: "none",
+                    whiteSpace: "nowrap",
+                    fontSize: 13,
                     fontWeight: 700,
-                    fontSize: 14,
-                    color: p.onSurface,
-                    flex: 1,
                   }}
                 >
-                  {t(LEFT_TABS.find((x) => x.key === leftTab)?.title ?? "parts", lang)}
-                  {/* the theme's tab says which of its axes is open */}
-                  {leftTab === "theme" && <span style={{ fontWeight: 500, color: p.onSurfaceVariant }}>{` · ${t(THEME_TABS.find((x) => x.key === themeTab)?.title ?? "colors", lang)}`}</span>}
+                  {tabTitle}
+                  {leftTab === "theme" && <span style={{ fontWeight: 500, color: p.onSurfaceVariant }}>{` · ${themeAxisTitle}`}</span>}
                 </span>
+                <div style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", justifyContent: "flex-start" }}>
+                  <motion.div
+                    animate={{ width: pillWidth }}
+                    transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 460, damping: 34 }}
+                    style={{
+                      height: 28,
+                      borderRadius: 14,
+                      background: p.secondaryContainer,
+                      color: p.onSecondaryContainer,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "flex-start",
+                      paddingLeft: 12,
+                      paddingRight: 12,
+                      boxSizing: "border-box",
+                      position: "relative",
+                      overflow: "hidden",
+                    }}
+                  >
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.span
+                        key={leftTab}
+                        initial={reducedMotion ? { opacity: 0 } : { y: 10, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        exit={reducedMotion ? { opacity: 0 } : { y: -10, opacity: 0 }}
+                        transition={{ duration: reducedMotion ? 0 : 0.14, ease: [0.2, 0, 0, 1] }}
+                        style={{
+                          fontWeight: 700,
+                          fontSize: 13,
+                          color: p.onSecondaryContainer,
+                          whiteSpace: "nowrap",
+                          lineHeight: "28px",
+                          display: "inline-block",
+                          textAlign: "left",
+                        }}
+                      >
+                        {tabTitle}
+                        {leftTab === "theme" && (
+                          <span style={{ fontWeight: 500, color: p.onSurfaceVariant }}>
+                            {" · "}
+                            <AnimatePresence mode="wait" initial={false}>
+                              <motion.span
+                                key={themeTab}
+                                initial={{ y: 10, opacity: 0 }}
+                                animate={{ y: 0, opacity: 1 }}
+                                exit={{ y: -10, opacity: 0 }}
+                                transition={{ duration: reducedMotion ? 0 : 0.14, ease: [0.2, 0, 0, 1] }}
+                                style={{ display: "inline-block" }}
+                              >
+                                {themeAxisTitle}
+                              </motion.span>
+                            </AnimatePresence>
+                          </span>
+                        )}
+                      </motion.span>
+                    </AnimatePresence>
+                  </motion.div>
+                </div>
                 <IconBtn
                   icon="left_panel_close"
                   p={p}
@@ -4607,7 +4692,12 @@ export default function Editor({
               inset: isMobile ? 6 : 8,
               overflow: "hidden",
               borderRadius: 24,
-              background: canvasBg,
+              backgroundColor: canvasBg,
+              backgroundImage: `radial-gradient(circle, ${p.outlineVariant} 1px, transparent 1.25px)`,
+              backgroundSize: `${gridStep}px ${gridStep}px`,
+              // Interpolate absolute coordinates so the grid follows the entire glide.
+              backgroundPosition: `${view.x}px ${view.y}px`,
+              transition: cameraEasing ? `background-position ${cameraTiming}, background-size ${cameraTiming}` : undefined,
               cursor: panning ? "grabbing" : handMode ? "grab" : "default",
               touchAction: "none",
             }}
@@ -4619,7 +4709,7 @@ export default function Editor({
                 top: 0,
                 transform: `translate(${view.x}px, ${view.y}px) scale(${view.z})`,
                 transformOrigin: "0 0",
-                transition: cameraEasing ? `transform ${SETTLE_MS}ms cubic-bezier(0.2, 0, 0, 1)` : undefined,
+                transition: cameraEasing ? `transform ${cameraTiming}` : undefined,
                 willChange: "transform",
                 visibility: viewReady ? "visible" : "hidden",
                 fontFamily: fontFamilyOf(theme.font, lang),
@@ -5106,21 +5196,28 @@ export default function Editor({
             </div>
           )}
 
-          {!rightOpen && !isMobile && (
-            <div
-              ref={reopenRef}
-              style={{ position: "absolute", right: 20, top: 20, zIndex: 45 }}
-            >
-              <IconBtn
-                icon="right_panel_open"
-                p={p}
-                on
-                onClick={() => toggleRight(true)}
-                title={t("edit", lang)}
-                size={44}
-              />
-            </div>
-          )}
+          <AnimatePresence>
+            {!rightOpen && !isMobile && (
+              <motion.div
+                key="reopen-right"
+                ref={reopenRef}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: reducedMotion ? 0 : 0.18, ease: [0.2, 0, 0, 1] }}
+                style={{ position: "absolute", right: 20, top: 20, zIndex: 45 }}
+              >
+                <IconBtn
+                  icon="right_panel_open"
+                  p={p}
+                  on
+                  onClick={() => toggleRight(true)}
+                  title={t("edit", lang)}
+                  size={44}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </main>
 
         {/* ---- right: inspector / prompt ---- */}
