@@ -70,7 +70,7 @@ export function PanelShell({
           className="no-scrollbar"
           inert={locked || undefined}
           /* under a row of tabs the content starts below them; with none, it starts under the fade's thick part */
-          style={{ padding: `${tabs ? PANEL_TABS_H + PANEL_TABS_GAP : PANEL_FADE_H / 2}px 12px 20px`, overflowY: "auto", height: "100%" }}
+          style={{ padding: `${tabs ? PANEL_TABS_H + PANEL_TABS_GAP : PANEL_FADE_H / 2}px 6px 20px 12px`, overflowY: "auto", height: "100%" }}
         >
           {children}
         </div>
@@ -264,6 +264,7 @@ export function IconBtn({
   fill,
   hasPopup,
   expanded,
+  transparentOn,
 }: {
   icon: string;
   on?: boolean;
@@ -277,6 +278,8 @@ export function IconBtn({
   /** the button opens a menu or a list, and whether it is open now */
   hasPopup?: "menu" | "listbox";
   expanded?: boolean;
+  /** keep selected foreground semantics while a shared indicator paints the background */
+  transparentOn?: boolean;
 }) {
   return (
     <button
@@ -292,7 +295,7 @@ export function IconBtn({
         height: size,
         borderRadius: size / 2,
         border: "none",
-        background: on ? (danger ? p.errorContainer : p.secondaryContainer) : "transparent",
+        background: on && !transparentOn ? (danger ? p.errorContainer : p.secondaryContainer) : "transparent",
         color: disabled
           ? p.outlineVariant
           : danger
@@ -1413,6 +1416,7 @@ export function Section({
   p,
   children,
   right,
+  animateCollapse = false,
   defaultOpen = true,
   onToggle,
 }: {
@@ -1422,6 +1426,7 @@ export function Section({
   p: Palette;
   children: React.ReactNode;
   right?: React.ReactNode;
+  animateCollapse?: boolean;
   defaultOpen?: boolean;
   /** called after the user opens or collapses the section by hand */
   onToggle?: (open: boolean) => void;
@@ -1441,9 +1446,31 @@ export function Section({
     setOpen(next);
     onToggle?.(next);
   };
+  const reduceMotion = useReducedMotion();
+  const chevron = (
+    <motion.span initial={false} animate={{ rotate: open ? 180 : 0 }} transition={{ duration: reduceMotion ? 0 : 0.2, ease: [0.2, 0, 0, 1] }} style={{ display: "inline-flex" }}>
+      <Icon name="expand_more" size={18} />
+    </motion.span>
+  );
+  const animatedBody = (
+    <AnimatePresence initial={false}>
+      {open && (
+        <motion.div
+          key="content"
+          initial={{ height: 0, opacity: 0, y: -6 }}
+          animate={{ height: "auto", opacity: 1, y: 0 }}
+          exit={{ height: 0, opacity: 0, y: -4 }}
+          transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.2, 0, 0, 1] }}
+          style={{ overflow: "hidden" }}
+        >
+          <div style={{ padding: "10px 0 0" }}>{children}</div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
   return (
-    <div style={{ marginBottom: 10 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 6, height: 36 }}>
+    <div style={{ marginBottom: 10, borderRadius: 18, background: p.surfaceContainerLow, padding: "12px 14px 14px" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
         <button
           onClick={toggle}
           aria-expanded={open}
@@ -1452,14 +1479,13 @@ export function Section({
             display: "flex",
             alignItems: "center",
             gap: 8,
-            height: 36,
-            padding: "0 6px",
+            minHeight: 28,
+            padding: 0,
             border: "none",
             background: "transparent",
-            color: p.onSurfaceVariant,
+            color: p.onSurface,
             cursor: "pointer",
-            borderRadius: 12,
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: 700,
             letterSpacing: 0.4,
             textAlign: "left",
@@ -1467,11 +1493,11 @@ export function Section({
         >
           <Icon name={icon} size={18} />
           <span style={{ flex: 1 }}>{title}</span>
-          <Icon name={open ? "expand_less" : "expand_more"} size={18} />
+          {animateCollapse ? chevron : <Icon name={open ? "expand_less" : "expand_more"} size={18} />}
         </button>
         {right}
       </div>
-      {open && <div style={{ padding: "6px 4px 14px" }}>{children}</div>}
+      {animateCollapse ? animatedBody : open && <div style={{ paddingTop: 10 }}>{children}</div>}
     </div>
   );
 }
