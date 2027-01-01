@@ -14,9 +14,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "html-to-image": "^1.11.13",
-    "motion": "^14.14.0",
-    "next": "16.4.6",
+    "html-to-image": "^2.3.75",
+    "motion": "^15.0.3",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -25,10 +25,10 @@
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "rolldown": "1.2.19",
+    "rolldown": "1.6.0",
     "tailwindcss": "^4",
     "typescript": "^7",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "description": "Sketch Material 3 Expressive screens in the browser and turn them into vibe-coding prompts.",
   "license": "MIT",
